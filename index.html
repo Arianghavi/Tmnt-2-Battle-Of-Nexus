@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Battle of the Nexus</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%2318251d%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23b8dc55%22/><text x=%2250%22 y=%2262%22 text-anchor=%22middle%22 font-size=%2250%22 font-family=%22sans-serif%22 font-weight=%22900%22 fill=%22%2318251d%22>N</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Nexus Arena</p>
+          <h1>Battle of the Nexus</h1>
+        </div>
+        <div class="turn-panel">
+          <span id="roundLabel">Round 1</span>
+          <strong id="turnLabel">Your Turn</strong>
+        </div>
+      </header>
+
+      <section class="game-layout">
+        <aside class="team-panel" aria-label="Heroes">
+          <h2>Your Squad</h2>
+          <div id="heroRoster"></div>
+        </aside>
+
+        <div class="arena-wrap">
+          <div id="arena" class="arena" aria-label="Battle arena"></div>
+          <div id="message" class="message" role="status">
+            Select a hero to begin.
+          </div>
+        </div>
+
+        <aside class="action-panel" aria-label="Actions">
+          <h2 id="selectedName">No Hero Selected</h2>
+          <div id="selectedStats" class="selected-stats"></div>
+          <button id="moveButton" class="action-button" disabled>
+            <span class="action-icon">M</span>
+            <span><strong>Move</strong><small>Move 3 tiles</small></span>
+          </button>
+          <button id="attackButton" class="action-button" disabled>
+            <span class="action-icon">A</span>
+            <span><strong>Attack</strong><small>Strike an enemy</small></span>
+          </button>
+          <button id="waitButton" class="action-button" disabled>
+            <span class="action-icon">W</span>
+            <span><strong>Wait</strong><small>End this unit's turn</small></span>
+          </button>
+        </aside>
+      </section>
+    </main>
+
+    <div id="victoryOverlay" class="overlay" hidden>
+      <div class="overlay-card">
+        <p class="eyebrow">Battle Complete</p>
+        <h2 id="victoryTitle">Victory!</h2>
+        <p id="victoryText"></p>
+        <button id="restartButton" class="restart-button">Play Again</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
